@@ -1,26 +1,121 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import 'tailwindcss';
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-figtree);
+  --color-cream: #f6f1e8;
+  --color-cream-deep: #ebe3d4;
+  --color-paper: #fbf8f2;
+  --color-olive: #3f5340;
+  --color-olive-deep: #2a3628;
+  --color-sage: #7d8f72;
+  --color-clay: #b86a4b;
+  --color-sand: #d4c4a8;
+  --color-ink: #1c1915;
+  --color-muted: #6b6358;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+::selection {
+  background: #cdd6c4;
+  color: var(--color-olive-deep);
+}
+
+.hero-veil {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(20, 18, 14, 0.38) 0%,
+      rgba(20, 18, 14, 0.18) 34%,
+      rgba(20, 18, 14, 0.58) 62%,
+      rgba(20, 18, 14, 0.88) 100%
+    ),
+    linear-gradient(90deg, rgba(28, 25, 21, 0.42), transparent 52%);
+}
+
+.hero-copy {
+  text-shadow: 0 2px 28px rgba(12, 10, 8, 0.55);
+}
+
+.site-header {
+  background: color-mix(in srgb, var(--color-paper) 88%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+body::before {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+input[type='date'],
+input[type='number'],
+select {
+  color-scheme: light;
+  font: inherit;
+}
+
+.typing-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  height: 10px;
+}
+
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-olive);
+  animation: typing 1.1s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typing {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .typing-dots span {
+    animation: none;
+  }
 }
