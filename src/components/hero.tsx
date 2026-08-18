@@ -40,10 +40,10 @@ export function Hero () {
           {heroHighlights.map((item) => (
             <li
               key={item.label}
-              className='flex items-center gap-2.5 rounded-full border border-cream/20 bg-ink/20 px-4 py-2 text-sm text-cream backdrop-blur-md'
+              className='flex min-w-0 items-center gap-2.5 rounded-full border border-cream/20 bg-ink/20 px-3 py-2 text-sm text-cream backdrop-blur-md sm:px-4'
             >
               <span aria-hidden='true'>{item.icon}</span>
-              <span>{item.label}</span>
+              <span className='min-w-0 leading-snug'>{item.label}</span>
             </li>
           ))}
         </ul>

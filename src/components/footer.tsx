@@ -21,7 +21,7 @@ export function Footer () {
           <p className='mt-4 max-w-xs text-sm text-cream/70'>{site.subtitle}</p>
         </div>
 
-        <nav className='grid grid-cols-2 gap-x-10 gap-y-3 text-sm text-cream/80'>
+        <nav className='grid min-w-0 grid-cols-2 gap-x-8 gap-y-3 text-sm text-cream/80'>
           {navLinks.map((link) => (
             <a key={link.href} href={link.href} className='hover:text-cream'>
               {link.label}

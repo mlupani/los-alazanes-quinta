@@ -27,12 +27,12 @@ export function ChatWidget () {
   }
 
   return (
-    <div className='fixed right-4 bottom-4 z-50 flex flex-col items-end gap-3 md:right-6 md:bottom-6'>
+    <div className='fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-3 md:inset-x-auto md:right-6 md:bottom-6'>
       {isOpen
         ? (
           <section
             aria-label='Asistente de consulta'
-            className='flex h-[min(34rem,calc(100svh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[1.7rem] border border-olive/10 bg-paper shadow-[0_24px_80px_-24px_rgba(28,25,21,0.45)]'
+            className='flex h-[min(34rem,calc(100svh-7rem))] w-full max-w-sm flex-col overflow-hidden rounded-[1.7rem] border border-olive/10 bg-paper shadow-[0_24px_80px_-24px_rgba(28,25,21,0.45)]'
           >
             <header className='flex items-start justify-between gap-3 bg-olive-deep px-5 py-4 text-cream'>
               <div>

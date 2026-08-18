@@ -81,7 +81,7 @@ export function Header () {
 
 export function DemoBanner () {
   return (
-    <p className='bg-olive-deep px-4 py-2 text-center text-[11px] uppercase tracking-[0.22em] text-cream/90'>
+    <p className='bg-olive-deep px-4 py-2 text-center text-[11px] uppercase leading-relaxed tracking-[0.14em] text-cream/90 sm:tracking-[0.22em]'>
       {site.demoNotice}
     </p>
   )
